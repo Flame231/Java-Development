@@ -17,6 +17,11 @@
   </properties>
 
   <dependencies>
+    <dependency>
+      <groupId>org.aspectj</groupId>
+      <artifactId>aspectjweaver</artifactId>
+      <version>1.9.22</version> <!-- Используйте актуальную версию для вашего проекта -->
+    </dependency>
 
     <dependency>
       <groupId>org.projectlombok</groupId>
