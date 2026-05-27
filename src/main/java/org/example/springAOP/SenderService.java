@@ -16,5 +16,9 @@ public class SenderService {
     public void send(String message){
         emailSender.send(message);
     }
+
+    public void serviceException() throws Exception {
+        throw new Exception();
+    }
 }
 

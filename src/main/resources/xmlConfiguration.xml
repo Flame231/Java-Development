@@ -17,8 +17,11 @@
 
     <aop:config>
         <aop:aspect ref="aspect">
-            <aop:pointcut id="send" expression="execution(* org.example.springAOP.SenderService.send()))"/>
+            <aop:pointcut id="send" expression="execution(* org.example.springAOP.SenderService.send())"/>
             <aop:around pointcut-ref="send" method="sendMessage"/>
+
+            <aop:pointcut id="serviceException" expression="execution(* org.example.springAOP.SenderService.serviceException())"/>
+            <aop:after-throwing pointcut-ref="serviceException" method="throwException"/>
         </aop:aspect>
     </aop:config>
 
