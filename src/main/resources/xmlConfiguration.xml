@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/aop
+           http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+<bean id="emailSender" class="org.example.springAOP.sender.EmailSender"/>
+<bean id="smsSender" class="org.example.springAOP.sender.SMSSender"/>
+
+<bean id="senderService" class="org.example.springAOP.SenderService" autowire="byName"/>
+
+    <bean id="aspect" class="org.example.springAOP.xmlAspect.Aspect"/>
+
+    <aop:config>
+        <aop:aspect ref="aspect">
+            <aop:pointcut id="send" expression="execution(* org.example.springAOP.SenderService.send()))"/>
+            <aop:around pointcut-ref="send" method="sendMessage"/>
+        </aop:aspect>
+    </aop:config>
+
+</beans>

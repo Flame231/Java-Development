@@ -11,9 +11,10 @@ public class SenderService {
 
     @Autowired
     @Qualifier(value = "sms")
-    private Sender sender;
+    private Sender emailSender;
 
     public void send(String message){
-        sender.send(message);
+        emailSender.send(message);
     }
 }
+
